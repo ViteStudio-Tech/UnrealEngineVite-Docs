@@ -117,6 +117,18 @@ jobs:
             echo "Japanese artifact missing; deploying English only"
           fi
 
+          # Guard against Writerside Docker builds whose CDN frontend version returns 403/404.
+          FALLBACK_VER="6.10.0-b575"
+          VER=$(grep -hoE 'resources\.jetbrains\.com/writerside/apidoc/[^/"]+' dir/default-topic.html | head -n1 | awk -F/ '{print $NF}')
+          if [ -n "$VER" ]; then
+            CODE=$(curl -s -o /dev/null -w '%{http_code}' "https://resources.jetbrains.com/writerside/apidoc/${VER}/app.css")
+            echo "Writerside frontend ${VER}: HTTP ${CODE}"
+            if [ "$CODE" != "200" ]; then
+              echo "Falling back to verified Writerside frontend ${FALLBACK_VER}"
+              find dir -name '*.html' -type f -exec sed -i "s|resources\.jetbrains\.com/writerside/apidoc/${VER}/|resources.jetbrains.com/writerside/apidoc/${FALLBACK_VER}/|g" {} +
+            fi
+          fi
+
       # The Vite Technology site is plain HTML generated from ViteTech/src.
       # Rebuilding here keeps the published pages in step with their sources
       # even if public/ was not regenerated before the commit.
