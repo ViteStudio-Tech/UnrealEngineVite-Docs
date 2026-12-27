@@ -52,6 +52,8 @@ Houdini Engine がまだ同梱されていた時期（[March Major](ueVite26-Mar
 - チームで共有の Derived Data Cache を使います。2 人以上のチームでは単一で最も大きな効果があります。誰かが一度コンパイルしたシェーダーを全員が使えます。
 - グローバルなシェーダーのヘッダーには触れないようにします。広くインクルードされている `.ush` ファイルを変更すると、すべてが再ビルドされます。
 
+[November Major](ueVite26-NovemberMajor.md) 以降、Vite は **STB プリプロセッサ**（`stb_preprocess`）を統合し、既定でシェーダー単位の DDC キャッシュ（`r.ShaderCompiler.JobCacheDDC 1`）とバックグラウンドジョブ投入（`r.ShaderCompiler.AsyncSubmitJobs 1`）を有効にしています。デバッグ時にシェーダー単位の DDC 検索を無効化する場合は `-noshaderddc` を指定してください。
+
 ## PSO のキャッシュ
 
 パイプラインステートオブジェクトは、シェーダーとレンダーステートを、GPU ドライバーが実際に必要とするオブジェクトにまとめたものです。マテリアルが初めて描画される瞬間にこれを作成することが、出荷されたゲームでのシェーダーコンパイルのヒッチの原因です。

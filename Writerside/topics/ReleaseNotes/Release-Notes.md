@@ -3,7 +3,7 @@
 <tldr>
 <p>
 Every public Unreal Engine Vite release, newest first. The latest is
-<a href="ueVite26-SeptemberMajor.md"><b>ueVite26 September Major</b></a>. Each page leads with highlights and
+<a href="ueVite26-DecemberMajor.md"><b>ueVite26 December Major</b></a>. Each page leads with highlights and
 upgrade notes, and ends with the complete commit history of its release branch.
 </p>
 </tldr>
@@ -12,7 +12,9 @@ upgrade notes, and ends with the complete commit history of its release branch.
 
 | Release | Type | Development window | Headline changes | Commits |
 |---|---|---|---|---:|
-| [ueVite26 September Major](ueVite26-SeptemberMajor.md) | **Latest** | Aug &ndash; Sep 2026 | C++20 and .NET upgrades, Embree 4.4.1 Lightmass, faster SSGI | 11 |
+| [ueVite26 December Major](ueVite26-DecemberMajor.md) | **Latest** | Dec 2026 | 848 UE 5.0&ndash;5.9 backports, Clang 23 &amp; MSVC 14.53 preview, D3D12/Vulkan 1.4 RT, FSR 1/4, XeSS 3.2.2, DLSS 310.9.16, ViteHammer | 954 |
+| [ueVite26 November Major](ueVite26-NovemberMajor.md) | Major | Oct &ndash; Nov 2026 | +10&ndash;22% uplift, UE5.8/Vite HDR modes, Uncharted 2, STB preprocessor, Flat UI, UE 5.9 MCP/Toolsets/Graph DSL, MSVC 14.52 | 16 |
+| [ueVite26 September Major](ueVite26-SeptemberMajor.md) | Major | Aug &ndash; Sep 2026 | C++20 and .NET upgrades, Embree 4.4.1 Lightmass, faster SSGI | 11 |
 | [ueVite26 August Major](ueVite26-AugustMajor.md) | Major | Jul &ndash; Aug 2026 | UE5 editor/memory backports, RT reflections, specular occlusion, GAS, XeSS 3.1, macOS port | 438 |
 | [ueVite26 July Major](ueVite26-JulyMajor.md) | Major | Jul &ndash; Aug 2026 | +12.3% FPS gating, Blast SDK upgrade, UE5 plugin backports, ViteSetup | 78 |
 | [ueVite26 June Major](ueVite26-JuneMajor.md) | Major | Mar &ndash; Jul 2026 | FSR 4, DLSS 4, XeSS 3, frame generation, HBAO+, animation backports, fixed-timestep PhysX | 170 |

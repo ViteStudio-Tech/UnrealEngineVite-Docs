@@ -76,6 +76,11 @@ To speed up shader compilation specifically:
   one person: shaders compiled once by anyone are available to everyone.
 - Avoid touching global shader headers. A change to a widely-included `.ush` file rebuilds everything.
 
+Since the [November Major](ueVite26-NovemberMajor.md), Vite also integrates the **STB preprocessor**
+(`stb_preprocess`) and enables per-shader DDC caching (`r.ShaderCompiler.JobCacheDDC 1`) and background
+job submission (`r.ShaderCompiler.AsyncSubmitJobs 1`) by default. Pass `-noshaderddc` to disable
+per-shader DDC lookups when debugging.
+
 ## PSO caching
 
 A pipeline state object bundles shaders and render state into the object the GPU driver actually needs.

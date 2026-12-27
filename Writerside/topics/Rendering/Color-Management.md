@@ -31,6 +31,7 @@ The renderer works in linear HDR throughout. At the end of the frame:
 | [LTS](ueVite25-LTS.md) | ACES 1.3.1 gamut compression, which pulls out-of-gamut colours (saturated emissives, lasers, neon) back into range smoothly instead of clipping them |
 | [March Major](ueVite26-MarchMajor.md) | Colour reproduction updated to match the UE 5.7 reference, so content graded in UE5 looks the same in Vite |
 | [August Major](ueVite26-AugustMajor.md) | UE 5.0 local exposure passes, post-process settings and histogram path behind `VITE_UE5_POSTPROCESSING` (on by default) |
+| [November Major](ueVite26-NovemberMajor.md) | Opt-in UE5.8 (`r.Vite.HDR.Mode 1`) and Vite SDR-anchored (`2`) HDR modes, scRGB output with pre-compensation, working color space settings, expanded local exposure controls, and the Uncharted 2 tone curve alongside Filmic and Standard ACES |
 
 Local exposure compresses the dynamic range of a frame locally, keeping detail in bright windows and dark
 interiors at the same time without flattening global contrast. Its settings appear in the post process

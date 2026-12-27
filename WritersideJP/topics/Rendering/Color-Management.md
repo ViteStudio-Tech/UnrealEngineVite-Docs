@@ -25,6 +25,7 @@ Vite は Unreal Engine 4.27 のトーンマッピングと色のパイプライ�
 | [LTS](ueVite25-LTS.md) | ACES 1.3.1 のガマット圧縮。色域外の色（彩度の高いエミッシブ、レーザー、ネオン）をクリップせずに滑らかに範囲内へ戻します |
 | [March Major](ueVite26-MarchMajor.md) | 色再現を UE 5.7 のリファレンスに合わせて更新し、UE5 でグレーディングしたコンテンツが Vite でも同じに見えるように |
 | [August Major](ueVite26-AugustMajor.md) | `VITE_UE5_POSTPROCESSING`（既定で有効）による、UE 5.0 のローカル露出のパス、ポストプロセス設定、ヒストグラムのパス |
+| [November Major](ueVite26-NovemberMajor.md) | オプトインの UE5.8（`r.Vite.HDR.Mode 1`）および Vite SDR 基準（`2`）HDR モード、事前補正付き scRGB 出力、ワーキングカラースペース設定、拡張ローカル露出制御、Filmic・Standard ACES と並ぶ Uncharted 2 トーンカーブ |
 
 ローカル露出は、全体のコントラストを平坦にすることなく、フレームのダイナミックレンジを局所的に圧縮し、明るい窓と暗い屋内のディテールを同時に保ちます。その設定は、既存の露出の制御と並んでポストプロセスボリュームに表示されます。コンパイル対象から外す方法は [コンパイル時スイッチ](Compile-Time-Switches.md) を参照してください。
 

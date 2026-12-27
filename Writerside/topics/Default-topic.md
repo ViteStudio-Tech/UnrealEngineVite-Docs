@@ -59,14 +59,17 @@ methodology for each is on the linked page.
 ## Latest release
 
 <deflist>
-<def title="ueVite26 September Major">
-The current release: an initial C++20 upgrade, a .NET upgrade for the engine's C# tooling, Embree 4.4.1 in
-Lightmass and a faster SSGI path. See <a href="ueVite26-SeptemberMajor.md">ueVite26 September Major</a>.
+<def title="ueVite26 December Major">
+The current release: 848 backports from UE 5.0&ndash;5.9, experimental Clang 23 and opt-in MSVC 14.53
+preview, D3D12/Vulkan 1.4 ray tracing groundwork, updated upscalers (FSR 1.0, XeSS 3.2.2, FSR 4 2.4.0,
+DLSS 310.9.16), mimalloc 2.0.0, Oodle 2.9.5, and ViteHammer. See
+<a href="ueVite26-DecemberMajor.md">ueVite26 December Major</a>.
 </def>
-<def title="ueVite26 August Major">
-The largest release so far, with 438 changes: UE5 editor and memory backports, ray-traced reflection and
-specular-occlusion work, a Gameplay Ability System update and a macOS port. See
-<a href="ueVite26-AugustMajor.md">ueVite26 August Major</a>.
+<def title="ueVite26 November Major">
+Delivers a 10&ndash;22% performance uplift, opt-in UE5.8 and Vite HDR modes, Uncharted 2 tone curve,
+STB shader preprocessor with per-shader DDC caching, UE5 Flat UI, searchable Slate menus, UE 5.9 MCP
+server, editor toolsets, Graph DSL, and MSVC 14.52 support. See
+<a href="ueVite26-NovemberMajor.md">ueVite26 November Major</a>.
 </def>
 <def title="Every release">
 From the LTS base through each monthly major, with upgrade notes and full commit history. See

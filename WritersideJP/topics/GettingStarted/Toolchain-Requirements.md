@@ -2,8 +2,7 @@
 
 <tldr>
 <p>
-現在の Vite のツールチェーンは、<b>Visual Studio 2026</b>、<b>MSVC 14.51</b>（14.50 以降を許容）、
-<b>Windows SDK 10.0.26100</b> です。Visual Studio 2022 と MSVC 14.44 の組み合わせも引き続きサポートしています。それ以外の MSVC ツールセットはすべてアンインストールするか選択を外してください。ツールチェーンが合っていないと明確なエラーにはならず、<code>C4668: '__has_feature' is not defined</code> のような分かりにくいエラーが出ます。
+現在の Vite のツールチェーンは、<b>Visual Studio 2026</b>、<b>MSVC 14.52</b>（14.50〜14.51 も許容、<b>MSVC 14.53 プレビュー</b>はオプトイン）、<b>Windows SDK 10.0.26100</b> です。Visual Studio 2022 と MSVC 14.44 の組み合わせも引き続きサポートしており、Windows では <code>ViteSetup.bat</code> から実験的な <b>Clang 23</b> も利用できます。それ以外の MSVC ツールセットはすべてアンインストールするか選択を外してください。ツールチェーンが合っていないと明確なエラーにはならず、<code>C4668: '__has_feature' is not defined</code> のような分かりにくいエラーが出ます。
 </p>
 </tldr>
 
@@ -15,8 +14,11 @@ Vite は次の組み合わせで検証しています。1 行目が現在の推�
 
 | ツールチェーン | MSVC | Windows SDK | 状態 |
 |---|---|---|---|
-| Visual Studio 2026（18.9 以降） | 14.51 | 10.0.26100 | **現行。** [August](ueVite26-AugustMajor.md) と [September](ueVite26-SeptemberMajor.md) Major で検証済み。コンパイラ性能が最も高い構成です。 |
+| Visual Studio 2026（18.12.11 以降） | 14.52 | 10.0.26100 | **現行。** [November](ueVite26-NovemberMajor.md) と [December](ueVite26-DecemberMajor.md) Major で検証済みの推奨構成です。 |
+| Visual Studio 2026（プレビュー） | 14.53 | 10.0.26100 | サポート対象（**オプトイン**、[December Major](ueVite26-DecemberMajor.md)）。リリース版ツールセットがある間は既定で選択されません。 |
+| Visual Studio 2026（18.9 以降） | 14.51 | 10.0.26100 | サポート対象。[August](ueVite26-AugustMajor.md) と [September](ueVite26-SeptemberMajor.md) Major で検証済みです。 |
 | Visual Studio 2026（18.8） | 14.50 | 10.0.26100 | サポート対象。[July Major](ueVite26-JulyMajor.md) で検証済みで、ViteSetup が VS 2026 で受け付ける最小バージョンです。 |
+| Clang 23（LLVM 23.1.7）+ VS コンパニオン | &mdash; | 10.0.26100 | **実験的**（[December Major](ueVite26-DecemberMajor.md)）。ヘッダー・ライブラリ・リンカにはコンパニオンの MSVC ツールセットを使用します。 |
 | Visual Studio 2022（最新） | 14.44 | 10.0.26100 | サポート対象。Epic の UE 4.27 Plus ブランチが最後に検証したツールチェーンと一致します。 |
 | Visual Studio 2019 / 2022 | 14.29 | 10.0.18362 | 最大の安定性。サポートする最も古い組み合わせで、オリジナルのツールチェーンが必要なプロジェクト向けです。 |
 
@@ -32,7 +34,7 @@ Vite は次の組み合わせで検証しています。1 行目が現在の推�
 Visual Studio Installer の **個別のコンポーネント** から、以下をインストールします。
 
 - 「C++ によるデスクトップ開発」ワークロード
-- MSVC v14.51 &ndash; VS 2026 C++ x64/x86 ビルドツール（または上の表で選んだ行に対応するバージョン）
+- MSVC v14.52 &ndash; VS 2026 C++ x64/x86 ビルドツール（または上の表で選んだ行に対応するバージョン）
 - Windows 11 SDK（10.0.26100）
 - .NET Framework 4.6.2 Targeting Pack &mdash; UnrealBuildTool と AutomationTool に必要
 - .NET Framework 4.5 Targeting Pack &mdash; SwarmAgent、SwarmCoordinator、NetworkProfiler、UnrealControls に必要
@@ -80,7 +82,9 @@ Unreal Build Tool は、ツールチェーンの自動検出を上書きする�
 <?xml version="1.0" encoding="utf-8"?>
 <Configuration xmlns="https://www.unrealengine.com/BuildConfiguration">
   <WindowsPlatform>
-    <CompilerVersion>14.51</CompilerVersion> <!-- Current: VS 2026, validated for the August and September Majors -->
+    <CompilerVersion>14.52</CompilerVersion> <!-- Current: VS 2026, validated for the November and December Majors -->
+    <!--<CompilerVersion>14.53</CompilerVersion> VS 2026 preview toolset, opt-in -->
+    <!--<CompilerVersion>14.51</CompilerVersion> VS 2026, validated for the August and September Majors -->
     <!--<CompilerVersion>14.50</CompilerVersion> VS 2026 18.8, validated for the July Major -->
     <!--<CompilerVersion>14.44</CompilerVersion> VS22 Option: Latest Epic's 4.27 compliance -->
     <!--<CompilerVersion>14.29</CompilerVersion> Original 4.27 Toolchain VS 2019 + W10 SDK 10.0.18362 / Clang 11.0.0 -->
@@ -88,6 +92,7 @@ Unreal Build Tool は、ツールチェーンの自動検出を上書きする�
     <!-- <WindowsSdkVersion>10.0.22621.0</WindowsSdkVersion> -->
     <!-- <WindowsSdkVersion>10.0.26100.0</WindowsSdkVersion> Enable if specification would be needed -->
     <!-- <Compiler>VisualStudio2022</Compiler>  -->
+    <!-- <Compiler>Clang</Compiler> Experimental Clang 23; keep CompilerVersion on an MSVC companion toolset -->
   </WindowsPlatform>
 </Configuration>
 ```

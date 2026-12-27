@@ -48,6 +48,20 @@ UPSTREAM = "pub/4.27-plus"
 # record but have no URL a reader outside the studio could open.
 RELEASES = [
     {
+        "topic": "ueVite26-DecemberMajor.md",
+        "branch": "ueVite26-DecemberMajor-release",
+        "sources": [
+            ("public", ["pub/ueVite26-NovemberMajor-release..pub/ueVite26-DecemberMajor-release"], True),
+        ],
+    },
+    {
+        "topic": "ueVite26-NovemberMajor.md",
+        "branch": "ueVite26-NovemberMajor-release",
+        "sources": [
+            ("public", ["pub/ueVite26-SeptemberMajor-release..pub/ueVite26-NovemberMajor-release"], True),
+        ],
+    },
+    {
         "topic": "ueVite26-SeptemberMajor.md",
         "branch": "ueVite26-SeptemberMajor-release",
         "sources": [

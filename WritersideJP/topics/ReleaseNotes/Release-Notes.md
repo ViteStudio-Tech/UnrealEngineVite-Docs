@@ -3,7 +3,7 @@
 <tldr>
 <p>
 Unreal Engine Vite のすべての公開リリースを、新しい順にまとめています。最新は
-<a href="ueVite26-SeptemberMajor.md"><b>ueVite26 September Major</b></a> です。各ページはハイライトとアップグレード時の注意点から始まり、最後にリリースブランチの全コミット履歴を掲載しています。
+<a href="ueVite26-DecemberMajor.md"><b>ueVite26 December Major</b></a> です。各ページはハイライトとアップグレード時の注意点から始まり、最後にリリースブランチの全コミット履歴を掲載しています。
 </p>
 </tldr>
 
@@ -11,7 +11,9 @@ Unreal Engine Vite のすべての公開リリースを、新しい順にまと�
 
 | リリース | 種別 | 開発期間 | 主な変更点 | コミット数 |
 |---|---|---|---|---:|
-| [ueVite26 September Major](ueVite26-SeptemberMajor.md) | **最新** | 2026 年 8〜9 月 | C++20 と .NET のアップグレード、Lightmass の Embree 4.4.1 化、SSGI の高速化 | 11 |
+| [ueVite26 December Major](ueVite26-DecemberMajor.md) | **最新** | 2026 年 12 月 | UE 5.0〜5.9 バックポート 848 件、Clang 23 と MSVC 14.53 プレビュー、D3D12/Vulkan 1.4 RT、FSR 1/4、XeSS 3.2.2、DLSS 310.9.16、ViteHammer | 954 |
+| [ueVite26 November Major](ueVite26-NovemberMajor.md) | メジャー | 2026 年 10〜11 月 | +10〜22% 向上、UE5.8/Vite HDR モード、Uncharted 2、STB プリプロセッサ、Flat UI、UE 5.9 MCP/ツールセット/Graph DSL、MSVC 14.52 | 16 |
+| [ueVite26 September Major](ueVite26-SeptemberMajor.md) | メジャー | 2026 年 8〜9 月 | C++20 と .NET のアップグレード、Lightmass の Embree 4.4.1 化、SSGI の高速化 | 11 |
 | [ueVite26 August Major](ueVite26-AugustMajor.md) | メジャー | 2026 年 7〜8 月 | UE5 からのエディタ・メモリ関連バックポート、RT 反射、スペキュラーオクルージョン、GAS、XeSS 3.1、macOS 移植 | 438 |
 | [ueVite26 July Major](ueVite26-JulyMajor.md) | メジャー | 2026 年 7〜8 月 | ゲーティングによる 12.3% の FPS 向上、Blast SDK の更新、UE5 プラグインのバックポート、ViteSetup | 78 |
 | [ueVite26 June Major](ueVite26-JuneMajor.md) | メジャー | 2026 年 3〜7 月 | FSR 4、DLSS 4、XeSS 3、フレーム生成、HBAO+、アニメーションのバックポート、固定タイムステップの PhysX | 170 |

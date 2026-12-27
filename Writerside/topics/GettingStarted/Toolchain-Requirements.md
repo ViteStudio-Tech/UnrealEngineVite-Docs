@@ -2,10 +2,12 @@
 
 <tldr>
 <p>
-Current Vite toolchain: <b>Visual Studio 2026</b> with <b>MSVC 14.51</b> (14.50 or newer is accepted) and
-<b>Windows SDK 10.0.26100</b>. Visual Studio 2022 with MSVC 14.44 remains supported. Uninstall or deselect
-every other MSVC toolset. A mismatched toolchain does not produce a clear error &mdash; it produces
-<code>C4668: '__has_feature' is not defined</code> and similar noise.
+Current Vite toolchain: <b>Visual Studio 2026</b> with <b>MSVC 14.52</b> (14.50&ndash;14.51 are also
+accepted, and <b>MSVC 14.53 preview</b> is opt-in) and <b>Windows SDK 10.0.26100</b>. Visual Studio
+2022 with MSVC 14.44 remains supported, and experimental <b>Clang 23</b> support is available on Windows
+through <code>ViteSetup.bat</code>. Uninstall or deselect every other MSVC toolset. A mismatched toolchain
+does not produce a clear error &mdash; it produces <code>C4668: '__has_feature' is not defined</code> and
+similar noise.
 </p>
 </tldr>
 
@@ -19,8 +21,11 @@ Vite is validated against the following combinations. The first row is the curre
 
 | Toolchain | MSVC | Windows SDK | Status |
 |---|---|---|---|
-| Visual Studio 2026 (18.9 or later) | 14.51 | 10.0.26100 | **Current.** Validated for the [August](ueVite26-AugustMajor.md) and [September](ueVite26-SeptemberMajor.md) Majors. Highest compiler performance. |
+| Visual Studio 2026 (18.12.11 or later) | 14.52 | 10.0.26100 | **Current.** Preferred and validated for the [November](ueVite26-NovemberMajor.md) and [December](ueVite26-DecemberMajor.md) Majors. |
+| Visual Studio 2026 (preview toolset) | 14.53 | 10.0.26100 | Supported, **opt-in** in the [December Major](ueVite26-DecemberMajor.md). Not chosen by default while a release toolset is installed. |
+| Visual Studio 2026 (18.9 or later) | 14.51 | 10.0.26100 | Supported. Validated for the [August](ueVite26-AugustMajor.md) and [September](ueVite26-SeptemberMajor.md) Majors. |
 | Visual Studio 2026 (18.8) | 14.50 | 10.0.26100 | Supported. Validated for the [July Major](ueVite26-JulyMajor.md); the minimum ViteSetup accepts for VS 2026. |
+| Clang 23 (LLVM 23.1.7) + VS companion | &mdash; | 10.0.26100 | **Experimental** ([December Major](ueVite26-DecemberMajor.md)). Uses a companion MSVC toolset for headers, libraries and linker. |
 | Visual Studio 2022 (latest) | 14.44 | 10.0.26100 | Supported. Matches the last toolchain update verified by Epic's UE 4.27 Plus branch. |
 | Visual Studio 2019 / 2022 | 14.29 | 10.0.18362 | Maximum stability. Oldest supported combination; use if your project needs the original toolchains. |
 
@@ -36,7 +41,7 @@ Vite is validated against the following combinations. The first row is the curre
 Install these through the Visual Studio Installer, under **Individual components**.
 
 - Desktop development with C++ workload
-- MSVC v14.51 &ndash; VS 2026 C++ x64/x86 build tools (or the version matching your chosen row above)
+- MSVC v14.52 &ndash; VS 2026 C++ x64/x86 build tools (or the version matching your chosen row above)
 - Windows 11 SDK (10.0.26100)
 - .NET Framework 4.6.2 targeting pack &mdash; required by UnrealBuildTool and AutomationTool
 - .NET Framework 4.5 targeting pack &mdash; required by SwarmAgent, SwarmCoordinator, NetworkProfiler and
@@ -93,7 +98,9 @@ Edit (VS26):
 <?xml version="1.0" encoding="utf-8"?>
 <Configuration xmlns="https://www.unrealengine.com/BuildConfiguration">
   <WindowsPlatform>
-    <CompilerVersion>14.51</CompilerVersion> <!-- Current: VS 2026, validated for the August and September Majors -->
+    <CompilerVersion>14.52</CompilerVersion> <!-- Current: VS 2026, validated for the November and December Majors -->
+    <!--<CompilerVersion>14.53</CompilerVersion> VS 2026 preview toolset, opt-in -->
+    <!--<CompilerVersion>14.51</CompilerVersion> VS 2026, validated for the August and September Majors -->
     <!--<CompilerVersion>14.50</CompilerVersion> VS 2026 18.8, validated for the July Major -->
     <!--<CompilerVersion>14.44</CompilerVersion> VS22 Option: Latest Epic's 4.27 compliance -->
     <!--<CompilerVersion>14.29</CompilerVersion> Original 4.27 Toolchain VS 2019 + W10 SDK 10.0.18362 / Clang 11.0.0 -->
@@ -101,6 +108,7 @@ Edit (VS26):
     <!-- <WindowsSdkVersion>10.0.22621.0</WindowsSdkVersion> -->
     <!-- <WindowsSdkVersion>10.0.26100.0</WindowsSdkVersion> Enable if specification would be needed -->
     <!-- <Compiler>VisualStudio2022</Compiler>  -->
+    <!-- <Compiler>Clang</Compiler> Experimental Clang 23; keep CompilerVersion on an MSVC companion toolset -->
   </WindowsPlatform>
 </Configuration>
 ```

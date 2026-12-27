@@ -48,14 +48,13 @@ Nintendo Switch 2 の発売、Steam Deck のような携帯機の定着、そし
 ## 最新リリース
 
 <deflist>
-<def title="ueVite26 September Major">
-現行リリースです。C++20 への初期アップグレード、エンジンの C# ツール向け .NET アップグレード、Lightmass の
-Embree 4.4.1 化、そして SSGI の高速化を含みます。詳しくは
-<a href="ueVite26-SeptemberMajor.md">ueVite26 September Major</a> を参照してください。
+<def title="ueVite26 December Major">
+現行リリースです。UE 5.0〜5.9 からの 848 件のバックポート、実験的な Clang 23 とオプトインの MSVC 14.53 プレビュー、D3D12/Vulkan 1.4 レイトレーシング基盤、アップスケーラー更新（FSR 1.0、XeSS 3.2.2、FSR 4 2.4.0、DLSS 310.9.16）、mimalloc 2.0.0、Oodle 2.9.5、ViteHammer を含みます。詳しくは
+<a href="ueVite26-DecemberMajor.md">ueVite26 December Major</a> を参照してください。
 </def>
-<def title="ueVite26 August Major">
-これまでで最大のリリースで、438 件の変更を含みます。UE5 からのエディタ・メモリ関連バックポート、レイトレーシング反射とスペキュラーオクルージョンの改良、Gameplay Ability System の更新、macOS への移植などです。詳しくは
-<a href="ueVite26-AugustMajor.md">ueVite26 August Major</a> を参照してください。
+<def title="ueVite26 November Major">
+10〜22% のパフォーマンス向上、オプトインの UE5.8/Vite HDR モード、Uncharted 2 トーンカーブ、シェーダー単位の DDC キャッシュ付き STB プリプロセッサ、UE5 Flat UI、検索可能な Slate メニュー、UE 5.9 MCP サーバー、エディタツールセット、Graph DSL、MSVC 14.52 対応を含みます。詳しくは
+<a href="ueVite26-NovemberMajor.md">ueVite26 November Major</a> を参照してください。
 </def>
 <def title="すべてのリリース">
 LTS ベースから毎月のメジャーリリースまで、アップグレード時の注意点と全コミット履歴をまとめています。
