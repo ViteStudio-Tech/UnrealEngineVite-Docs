@@ -203,14 +203,6 @@ Console variable reference, compile-time switches, licence and copyright, glossa
 </def>
 </deflist>
 
-## Vite Technology
-
-The rendering, physics and geometry research behind the engine is presented as a product suite on the
-[Vite Technology](https://vitestudio-tech.github.io/UnrealEngineVite-Docs/tech/) site: **Vite ReSTIR** for
-real-time global illumination and path tracing, **ViteX Physics**, **Vite BRDF**, **Vite Vertis** for
-geometry, and **Vite Hair FX**. It is the place to start for studios evaluating the technology for
-licensing or partnership.
-
 ## Community and project links
 
 | Resource | Link |
